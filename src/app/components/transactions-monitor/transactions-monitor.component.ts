@@ -90,6 +90,10 @@ export class TransactionsMonitorComponent extends KapparuGridComponent {
 		});
 	}
 
+  rollBack() {
+    this.http.get<any[]>(environment.api + 'blue-lion/run/execute-roll-back-transaction').subscribe();
+  }
+
   onTypeUpdate(newValue: number) {
     this.subType = 0;
     this.checkBookEnabled();
