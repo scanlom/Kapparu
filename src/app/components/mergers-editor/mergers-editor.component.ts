@@ -80,8 +80,8 @@ export class MergersEditorComponent extends KapparuGridComponent {
     this.id = this.route.snapshot.paramMap.get('id');
     this.rowData = this.http.get<Merger>(environment.api + 'blue-lion/read/enriched-mergers/' + this.id).pipe(
       map((receivedData: Merger) => {
-        this.entry = ""
-		    this.mergerJournalId = 0
+        // Note: entry / mergerJournalId are deliberately not reset here, so an in-progress
+        // journal entry survives a merger update (they're cleared via clearMergerJournal)
         this.date = moment().format("YYYY-MM-DD");
         this.confidence = receivedData.confidence;
         this.acquirerRefDataId = receivedData.acquirerRefDataId;
